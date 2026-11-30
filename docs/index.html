@@ -3,8 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Rafael Mastrangelli   Full Stack Software Engineer. Integrações, arquitetura e IA & automação.">
-  <title>Rafael Mastrangelli   Full Stack · Integrações · IA</title>
+  <meta name="color-scheme" content="dark light">
+  <script>
+    (function () {
+      var root = document.documentElement, theme = null;
+      root.classList.add('js');
+      try { theme = localStorage.getItem('theme'); } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      root.dataset.theme = theme;
+    })();
+  </script>
+  <meta name="description" content="Rafael Mastrangelli — Full Stack Software Engineer. Integrações, arquitetura e IA & automação.">
+  <title>Rafael Mastrangelli — Full Stack · Integrações · IA</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -30,11 +42,84 @@
       --shadow-soft: 0 8px 30px rgba(0, 0, 0, 0.22);
       --nav-height: 72px;
       --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      --strong: #ffffff;
+      --surface: rgba(255, 255, 255, 0.03);
+      --surface-2: rgba(255, 255, 255, 0.07);
+      --nav-bg: rgba(7, 11, 20, 0.8);
+      --glow-1: rgba(56, 189, 248, 0.16);
+      --glow-2: rgba(129, 140, 248, 0.12);
+      --grid-line: rgba(56, 189, 248, 0.035);
+      --chip-bg: rgba(13, 17, 23, 0.8);
+      --highlight-text: #c7d2fe;
+      --on-accent: #041018;
+    }
+
+    :root[data-theme="light"] {
+      --bg: #f5f8fc;
+      --bg-elevated: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.78);
+      --bg-card-solid: #ffffff;
+      --border: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(3, 105, 161, 0.32);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #0369a1;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --accent-dim: #0284c7;
+      --highlight: #4f46e5;
+      --highlight-soft: rgba(79, 70, 229, 0.1);
+      --success: #047857;
+      --shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+      --shadow-soft: 0 8px 30px rgba(15, 23, 42, 0.07);
+      --strong: #0f172a;
+      --surface: rgba(15, 23, 42, 0.03);
+      --surface-2: rgba(15, 23, 42, 0.06);
+      --nav-bg: rgba(245, 248, 252, 0.85);
+      --glow-1: rgba(56, 189, 248, 0.2);
+      --glow-2: rgba(129, 140, 248, 0.16);
+      --grid-line: rgba(3, 105, 161, 0.06);
+      --chip-bg: rgba(2, 132, 199, 0.07);
+      --highlight-text: #3730a3;
+      --on-accent: #ffffff;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 1rem;
+      z-index: 200;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: var(--on-accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .skip-link:focus { top: 1rem; }
+
+    svg.i {
+      width: 1em;
+      height: 1em;
+      flex-shrink: 0;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
 
     body {
       font-family: 'Inter', system-ui, sans-serif;
@@ -61,7 +146,7 @@
       height: 520px;
       top: -180px;
       left: -120px;
-      background: rgba(56, 189, 248, 0.16);
+      background: var(--glow-1);
     }
 
     body::after {
@@ -69,7 +154,7 @@
       height: 480px;
       right: -140px;
       bottom: -120px;
-      background: rgba(129, 140, 248, 0.12);
+      background: var(--glow-2);
     }
 
     .noise {
@@ -97,7 +182,7 @@
     }
 
     .nav.scrolled {
-      background: rgba(7, 11, 20, 0.78);
+      background: var(--nav-bg);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
@@ -141,7 +226,7 @@
     .nav-links a:hover,
     .nav-links a.active {
       color: var(--text);
-      background: rgba(255, 255, 255, 0.06);
+      background: var(--surface-2);
     }
 
     .nav-right {
@@ -153,18 +238,20 @@
     .lang-toggle {
       display: flex;
       padding: 3px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.04);
+      border-radius: 12px;
+      background: var(--surface);
       border: 1px solid var(--border);
     }
 
     .lang-btn {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
+      font-size: 0.75rem;
       font-weight: 600;
-      padding: 0.35rem 0.55rem;
+      min-width: 40px;
+      min-height: 36px;
+      padding: 0 0.55rem;
       border: none;
-      border-radius: 7px;
+      border-radius: 9px;
       background: transparent;
       color: var(--text-muted);
       cursor: pointer;
@@ -184,8 +271,8 @@
       z-index: 0;
       pointer-events: none;
       background-image:
-        linear-gradient(rgba(56, 189, 248, 0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(56, 189, 248, 0.035) 1px, transparent 1px);
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
       background-size: 48px 48px;
       mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, black 20%, transparent 75%);
     }
@@ -230,7 +317,8 @@
       border-radius: 12px;
       background: var(--accent-soft);
       border: 1px solid var(--border-strong);
-      font-size: 1.1rem;
+      color: var(--accent);
+      font-size: 1.15rem;
       flex-shrink: 0;
     }
 
@@ -246,15 +334,17 @@
       margin-top: 0.15rem;
     }
 
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
+    @media (prefers-reduced-motion: no-preference) {
+      .js .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.7s ease, transform 0.7s ease;
+      }
 
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
+      .js .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     /* Hero */
@@ -315,7 +405,7 @@
       background: var(--bg-elevated);
       border: 1px solid rgba(52, 211, 153, 0.4);
       color: var(--success);
-      font-size: 0.7rem;
+      font-size: 0.75rem;
       font-weight: 600;
       padding: 0.25rem 0.55rem;
       border-radius: 999px;
@@ -351,7 +441,7 @@
       gap: 0.5rem;
       padding: 0.4rem 0.85rem;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.04);
+      background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text-muted);
       font-size: 0.82rem;
@@ -374,17 +464,17 @@
       margin-top: 1.25rem;
       padding: 0.65rem 0.9rem;
       border-radius: 10px;
-      background: rgba(10, 15, 24, 0.85);
+      background: #0a0f18;
       border: 1px solid var(--border);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       text-align: left;
     }
 
-    .terminal-prompt { color: var(--success); }
-    .terminal-cmd { color: var(--text-muted); }
+    .terminal-prompt { color: #34d399; }
+    .terminal-cmd { color: #cbd5e1; }
     .terminal-cursor {
-      color: var(--accent);
+      color: #38bdf8;
       animation: blink 1s step-end infinite;
     }
 
@@ -428,7 +518,7 @@
 
     .metric-label {
       display: block;
-      font-size: 0.72rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
       margin-top: 0.25rem;
       line-height: 1.35;
@@ -443,7 +533,7 @@
     }
 
     .hero h1 .gradient {
-      background: linear-gradient(135deg, #fff 0%, var(--accent) 55%, var(--highlight) 100%);
+      background: linear-gradient(135deg, var(--strong) 0%, var(--accent) 55%, var(--highlight) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -478,11 +568,13 @@
       gap: 0.4rem;
       padding: 0.45rem 0.8rem;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.03);
+      background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text-muted);
       font-size: 0.85rem;
     }
+
+    .meta-pill svg { color: var(--accent); font-size: 0.95rem; }
 
     .badges {
       display: flex;
@@ -536,7 +628,7 @@
 
     .card p { margin-bottom: 1rem; }
     .card p:last-child { margin-bottom: 0; }
-    .card strong { color: #fff; }
+    .card strong { color: var(--strong); }
 
     .about-grid {
       display: grid;
@@ -596,8 +688,8 @@
     .code-title {
       margin-left: 0.5rem;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--text-muted);
+      font-size: 0.75rem;
+      color: #94a3b8;
     }
 
     pre {
@@ -612,6 +704,7 @@
     .code-window pre {
       flex: 1;
       overflow: auto;
+      color: #e2e8f0;
     }
 
     pre .key { color: #79c0ff; }
@@ -632,7 +725,7 @@
     }
 
     .stack-group {
-      background: rgba(255, 255, 255, 0.02);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 1.1rem;
@@ -740,7 +833,7 @@
     .tech-codes code {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.72rem;
-      background: rgba(13, 17, 23, 0.8);
+      background: var(--chip-bg);
       border: 1px solid var(--border);
       padding: 0.3rem 0.55rem;
       border-radius: 6px;
@@ -758,10 +851,10 @@
       align-items: center;
       gap: 0.5rem;
       padding: 0.7rem 1.25rem;
-      background: rgba(255, 255, 255, 0.04);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      color: #fff;
+      color: var(--text);
       text-decoration: none;
       font-size: 0.875rem;
       font-weight: 600;
@@ -769,7 +862,7 @@
     }
 
     .btn:hover {
-      background: rgba(255, 255, 255, 0.08);
+      background: var(--surface-2);
       border-color: var(--accent);
       transform: translateY(-2px);
     }
@@ -777,12 +870,13 @@
     .btn-primary {
       background: linear-gradient(135deg, var(--accent-dim), var(--accent));
       border-color: transparent;
-      color: #041018;
+      color: var(--on-accent);
     }
 
     .btn-primary:hover {
-      background: linear-gradient(135deg, var(--accent), #7dd3fc);
-      color: #041018;
+      background: linear-gradient(135deg, var(--accent-dim), var(--accent));
+      color: var(--on-accent);
+      filter: brightness(1.1);
     }
 
     /* Projects */
@@ -809,10 +903,17 @@
       box-shadow: var(--shadow-soft);
     }
 
-    .project-card .emoji {
-      font-size: 1.5rem;
-      margin-bottom: 0.65rem;
-      display: block;
+    .project-card .p-icon {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 0.75rem;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+      font-size: 1.1rem;
     }
 
     .project-card h3 {
@@ -847,7 +948,7 @@
 
     .domain-tag {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.65rem;
+      font-size: 0.7rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -861,7 +962,7 @@
     .domain-tag.highlight {
       background: var(--highlight-soft);
       border-color: rgba(129, 140, 248, 0.35);
-      color: #c7d2fe;
+      color: var(--highlight-text);
     }
 
     .project-impact {
@@ -932,7 +1033,7 @@
       gap: 0.35rem;
       padding: 1.1rem 1.1rem 1.1rem 1.35rem;
       border-radius: var(--radius-sm);
-      background: rgba(255, 255, 255, 0.02);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-left: 3px solid var(--accent);
       transition: background var(--transition), border-color var(--transition);
@@ -1028,7 +1129,7 @@
       text-align: center;
       padding: 1.1rem 0.75rem;
       border-radius: var(--radius-sm);
-      background: rgba(255, 255, 255, 0.02);
+      background: var(--surface);
       border: 1px solid var(--border);
       transition: border-color var(--transition), background var(--transition);
     }
@@ -1103,7 +1204,7 @@
       border-radius: 999px;
       background: var(--highlight-soft);
       border: 1px solid rgba(129, 140, 248, 0.25);
-      color: #c7d2fe;
+      color: var(--highlight-text);
       font-size: 0.85rem;
       font-weight: 500;
       transition: transform var(--transition), background var(--transition);
@@ -1145,6 +1246,19 @@
       margin-bottom: 1.75rem;
     }
 
+    .cta h2 .i {
+      color: var(--accent);
+      vertical-align: -0.12em;
+      margin-right: 0.2rem;
+    }
+
+    .inline-link {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .inline-link:hover { text-decoration: underline; }
+
     .footer-quote {
       font-style: italic;
       color: var(--text-muted);
@@ -1174,10 +1288,12 @@
       height: 44px;
       border-radius: 12px;
       border: 1px solid var(--border-strong);
-      background: rgba(15, 23, 42, 0.85);
+      display: grid;
+      place-items: center;
+      background: var(--nav-bg);
       backdrop-filter: blur(10px);
       color: var(--accent);
-      font-size: 1.1rem;
+      font-size: 1.2rem;
       cursor: pointer;
       opacity: 0;
       visibility: hidden;
@@ -1196,14 +1312,102 @@
       background: var(--accent-soft);
     }
 
+    .scroll-top .i { stroke-width: 2.5; }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: color var(--transition), background var(--transition);
+    }
+
+    .icon-btn:hover { color: var(--text); background: var(--surface-2); }
+
+    .menu-btn { display: none; }
+
+    @media (max-width: 860px) {
+      .menu-btn { display: grid; }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: calc(var(--nav-height) - 4px);
+        left: 1rem;
+        right: 1rem;
+        flex-direction: column;
+        gap: 0.25rem;
+        padding: 0.5rem;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+      }
+
+      .nav-links a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 1rem;
+        font-size: 0.95rem;
+        border-radius: 10px;
+      }
+
+      .nav.menu-open .nav-links { display: flex; }
+
+      .nav.menu-open {
+        background: var(--nav-bg);
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--border);
+      }
+    }
+
     @media (max-width: 640px) {
-      .nav-links { display: none; }
+      .nav { padding: 0 1rem; }
+      .nav-right { gap: 0.4rem; }
       .container { padding-left: 1.1rem; padding-right: 1.1rem; }
       .section-num { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
     }
   </style>
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="i-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+      <symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol>
+      <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+      <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol>
+      <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol>
+      <symbol id="i-trend" viewBox="0 0 24 24"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+      <symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></symbol>
+      <symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Pular para o conteúdo</a>
   <div class="noise" aria-hidden="true"></div>
   <div class="grid-bg" aria-hidden="true"></div>
 
@@ -1211,22 +1415,28 @@
     <div class="nav-inner">
       <a class="nav-brand" href="#">Rafael<span> </span>Mastrangelli</a>
       <div class="nav-right">
-        <ul class="nav-links">
+        <ul class="nav-links" id="navLinks">
           <li><a href="#sobre" data-i18n="nav.about">Sobre</a></li>
           <li><a href="#stack" data-i18n="nav.stack">Stack</a></li>
           <li><a href="#projetos" data-i18n="nav.projects">Projetos</a></li>
           <li><a href="#experiencia" data-i18n="nav.experience">Experiência</a></li>
           <li><a href="#contato" data-i18n="nav.contact">Contato</a></li>
         </ul>
-        <div class="lang-toggle" role="group" aria-label="Idioma">
-          <button type="button" class="lang-btn active" data-lang="pt">PT</button>
-          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <div class="lang-toggle" role="group" aria-label="Idioma" data-i18n-aria="a11y.lang">
+          <button type="button" class="lang-btn active" data-lang="pt" aria-pressed="true">PT</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
         </div>
+        <button type="button" class="icon-btn theme-btn" id="themeBtn" aria-label="Mudar tema">
+          <svg class="i" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+        <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Menu" data-i18n-aria="a11y.menu">
+          <svg class="i" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
       </div>
     </div>
   </nav>
 
-  <div class="container">
+  <main class="container" id="main">
 
     <header class="hero reveal">
       <div class="avatar-wrap">
@@ -1239,9 +1449,9 @@
         <h1><span class="gradient">Rafael Mastrangelli</span></h1>
         <p class="subtitle" data-i18n="hero.subtitle">Full Stack · Integrações · IA &amp; Automação</p>
         <div class="hero-meta">
-          <span class="meta-pill">📍 Bauru, SP · Brasil</span>
-          <span class="meta-pill">🎓 Sistemas de Informação (ITE)</span>
-          <span class="meta-pill" data-i18n="hero.experience">💼 5 anos de experiência</span>
+          <span class="meta-pill"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Bauru, SP · Brasil</span>
+          <span class="meta-pill"><svg class="i" aria-hidden="true"><use href="#i-cap"/></svg><span data-i18n="hero.education">Sistemas de Informação (ITE)</span></span>
+          <span class="meta-pill"><svg class="i" aria-hidden="true"><use href="#i-briefcase"/></svg><span data-i18n="hero.experience">5 anos de experiência</span></span>
         </div>
         <div class="badges">
           <a class="badge-linkedin" href="https://linkedin.com/in/rafael-mastrangelli-534472259" target="_blank" rel="noopener">LinkedIn</a>
@@ -1281,7 +1491,7 @@
     <section id="sobre" class="reveal">
       <div class="section-header">
         <span class="section-num">01 //</span>
-        <div class="icon">💡</div>
+        <div class="icon" aria-hidden="true"><svg class="i"><use href="#i-bulb"/></svg></div>
         <div>
           <h2 data-i18n="about.title">Sobre mim</h2>
           <p data-i18n="about.subtitle">Quem sou e o que faço no dia a dia</p>
@@ -1289,9 +1499,9 @@
       </div>
       <div class="about-grid">
         <div class="card about-text">
-          <p data-i18n-html="about.p1">Software Engineer com <strong>5 anos de experiência</strong> no <strong>Full Stack</strong>, construindo aplicações web escaláveis, integrações entre sistemas e soluções com <strong>Inteligência Artificial</strong>.</p>
-          <p data-i18n-html="about.p2">Atuo na <strong>modernização de sistemas legados</strong>, desenvolvimento de <strong>APIs</strong>, arquitetura de software e automação de processos   com foco em entregar valor de negócio com código limpo, testável e bem documentado.</p>
-          <p data-i18n-html="about.p3">Atualmente como <strong>Analista de Sistemas Pleno</strong> na <strong>Servimed</strong>, liderando MVPs, integrações e melhorias de arquitetura em plataformas B2B do setor farmacêutico e hospitalar.</p>
+          <p data-i18n-html="about.p1">Software Engineer / Desenvolvedor Full Stack com <strong>5 anos de experiência</strong> no desenvolvimento e sustentação de aplicações web, APIs e sistemas corporativos — com foco em <strong>backend</strong>, <strong>integrações</strong> e <strong>arquitetura de software</strong>.</p>
+          <p data-i18n-html="about.p2">Atuo em modernização de legados, desenvolvimento de novas funcionalidades e MVPs, integrações entre sistemas, infraestrutura e automação de processos — incluindo soluções com <strong>IA</strong> — usando metodologias ágeis (<strong>Scrum/Kanban</strong>) e práticas de <strong>CI/CD</strong>.</p>
+          <p data-i18n-html="about.p3">Atualmente como <strong>Analista de Sistemas Pleno</strong> na <strong>Servimed</strong>, desenvolvendo e mantendo plataformas B2B de distribuição farmacêutica e hospitalar: APIs de integração, portais empresariais e evolução de sistemas críticos.</p>
         </div>
         <div class="code-window">
           <div class="code-header">
@@ -1315,7 +1525,7 @@
     <section id="stack" class="reveal">
       <div class="section-header">
         <span class="section-num">02 //</span>
-        <div class="icon">🛠️</div>
+        <div class="icon" aria-hidden="true"><svg class="i"><use href="#i-wrench"/></svg></div>
         <div>
           <h2 data-i18n="stack.title">Stack &amp; Ferramentas</h2>
           <p data-i18n="stack.subtitle">Tecnologias que uso no dia a dia</p>
@@ -1326,44 +1536,44 @@
           <div class="stack-group">
             <h3>Backend</h3>
             <div class="tags">
-              <img src="https://img.shields.io/badge/C%23-512BD4?style=flat-square&logo=csharp&logoColor=white" alt="C#">
-              <img src="https://img.shields.io/badge/.NET-512BD4?style=flat-square&logo=dotnet&logoColor=white" alt=".NET">
-              <img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js">
-              <img src="https://img.shields.io/badge/NestJS-E0234E?style=flat-square&logo=nestjs&logoColor=white" alt="NestJS">
-              <img src="https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white" alt="Express">
-              <img src="https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white" alt="PHP">
-              <img src="https://img.shields.io/badge/Laravel-FF2D20?style=flat-square&logo=laravel&logoColor=white" alt="Laravel">
+              <img loading="lazy" decoding="async" height="26" src="https://img.shields.io/badge/C%23-512BD4?style=flat-square&logo=csharp&logoColor=white" alt="C#">
+              <img loading="lazy" decoding="async" height="26" src="https://img.shields.io/badge/.NET-512BD4?style=flat-square&logo=dotnet&logoColor=white" alt=".NET">
+              <img loading="lazy" decoding="async" height="26" src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js">
+              <img loading="lazy" decoding="async" height="26" src="https://img.shields.io/badge/NestJS-E0234E?style=flat-square&logo=nestjs&logoColor=white" alt="NestJS">
+              <img loading="lazy" decoding="async" height="26" src="https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white" alt="Express">
+              <img loading="lazy" decoding="async" height="26" src="https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white" alt="PHP">
+              <img loading="lazy" decoding="async" height="26" src="https://img.shields.io/badge/Laravel-FF2D20?style=flat-square&logo=laravel&logoColor=white" alt="Laravel">
             </div>
           </div>
           <div class="stack-group">
             <h3>Frontend</h3>
             <div class="tags">
-              <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
-              <img src="https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React">
-              <img src="https://img.shields.io/badge/Vue.js-4FC08D?style=flat-square&logo=vuedotjs&logoColor=white" alt="Vue.js">
-              <img src="https://img.shields.io/badge/Angular-DD0031?style=flat-square&logo=angular&logoColor=white" alt="Angular">
-              <img src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js">
-              <img src="https://img.shields.io/badge/Tailwind-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind">
+              <img loading="lazy" decoding="async" height="26" src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
+              <img loading="lazy" decoding="async" height="26" src="https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React">
+              <img loading="lazy" decoding="async" height="26" src="https://img.shields.io/badge/Vue.js-4FC08D?style=flat-square&logo=vuedotjs&logoColor=white" alt="Vue.js">
+              <img loading="lazy" decoding="async" height="26" src="https://img.shields.io/badge/Angular-DD0031?style=flat-square&logo=angular&logoColor=white" alt="Angular">
+              <img loading="lazy" decoding="async" height="26" src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js">
+              <img loading="lazy" decoding="async" height="26" src="https://img.shields.io/badge/Tailwind-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind">
             </div>
           </div>
           <div class="stack-group">
             <h3>Banco de Dados &amp; Infra</h3>
             <div class="tags">
-              <img src="https://img.shields.io/badge/Oracle-F80000?style=flat-square&logo=oracle&logoColor=white" alt="Oracle">
-              <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL">
-              <img src="https://img.shields.io/badge/SQL_Server-CC2927?style=flat-square&logo=microsoftsqlserver&logoColor=white" alt="SQL Server">
-              <img src="https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white" alt="MongoDB">
-              <img src="https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white" alt="Redis">
-              <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker">
-              <img src="https://img.shields.io/badge/Azure-0078D4?style=flat-square&logo=microsoftazure&logoColor=white" alt="Azure">
-              <img src="https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonaws&logoColor=white" alt="AWS">
+              <img loading="lazy" decoding="async" height="26" src="https://img.shields.io/badge/Oracle-F80000?style=flat-square&logo=oracle&logoColor=white" alt="Oracle">
+              <img loading="lazy" decoding="async" height="26" src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL">
+              <img loading="lazy" decoding="async" height="26" src="https://img.shields.io/badge/SQL_Server-CC2927?style=flat-square&logo=microsoftsqlserver&logoColor=white" alt="SQL Server">
+              <img loading="lazy" decoding="async" height="26" src="https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white" alt="MongoDB">
+              <img loading="lazy" decoding="async" height="26" src="https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white" alt="Redis">
+              <img loading="lazy" decoding="async" height="26" src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker">
+              <img loading="lazy" decoding="async" height="26" src="https://img.shields.io/badge/Azure-0078D4?style=flat-square&logo=microsoftazure&logoColor=white" alt="Azure">
+              <img loading="lazy" decoding="async" height="26" src="https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonaws&logoColor=white" alt="AWS">
             </div>
           </div>
           <div class="stack-group">
             <h3>IA &amp; Automação</h3>
             <div class="tags">
-              <img src="https://img.shields.io/badge/OpenAI-412991?style=flat-square&logo=openai&logoColor=white" alt="OpenAI">
-              <img src="https://img.shields.io/badge/n8n-FF6D5A?style=flat-square&logo=n8n&logoColor=white" alt="n8n">
+              <img loading="lazy" decoding="async" height="26" src="https://img.shields.io/badge/OpenAI-412991?style=flat-square&logo=openai&logoColor=white" alt="OpenAI">
+              <img loading="lazy" decoding="async" height="26" src="https://img.shields.io/badge/n8n-FF6D5A?style=flat-square&logo=n8n&logoColor=white" alt="n8n">
             </div>
           </div>
         </div>
@@ -1373,10 +1583,10 @@
     <section id="projetos" class="reveal">
       <div class="section-header">
         <span class="section-num">03 //</span>
-        <div class="icon">⭐</div>
+        <div class="icon" aria-hidden="true"><svg class="i"><use href="#i-star"/></svg></div>
         <div>
           <h2 data-i18n="projects.featured.title">Projeto em Destaque</h2>
-          <p data-i18n="projects.featured.subtitle">AimJob   SaaS de carreira com IA</p>
+          <p data-i18n="projects.featured.subtitle">AimJob — SaaS de carreira com IA</p>
         </div>
       </div>
       <div class="card featured">
@@ -1387,7 +1597,7 @@
           <span class="domain-tag">Carreira</span>
         </div>
         <blockquote data-i18n-html="projects.aimjob.quote"></blockquote>
-        <p class="project-impact" data-i18n="projects.aimjob.impact">Captura LinkedIn/Gupy, match, LLM e billing Stripe   em produção</p>
+        <p class="project-impact" data-i18n="projects.aimjob.impact">Captura LinkedIn/Gupy, match, LLM e billing Stripe — em produção</p>
         <p data-i18n-html="projects.aimjob.desc"></p>
         <p><strong data-i18n="projects.aimjob.featuresTitle">Principais funcionalidades:</strong></p>
         <ul>
@@ -1407,7 +1617,7 @@
 
       <div class="section-header" style="margin-top: 2.5rem;">
         <span class="section-num">03b //</span>
-        <div class="icon">🚀</div>
+        <div class="icon" aria-hidden="true"><svg class="i"><use href="#i-rocket"/></svg></div>
         <div>
           <h2 data-i18n="projects.others.title">Outros Projetos</h2>
           <p data-i18n="projects.others.subtitle">Repositórios públicos do meu perfil</p>
@@ -1416,7 +1626,7 @@
       <div class="projects-grid">
         <article class="project-card">
           <div class="project-meta"><span class="domain-tag">IA</span><span class="domain-tag highlight">Pharma</span><span class="domain-tag">WhatsApp</span></div>
-          <span class="emoji">💊</span>
+          <span class="p-icon" aria-hidden="true"><svg class="i"><use href="#i-pill"/></svg></span>
           <h3><a href="https://rafaelmastrangelli.github.io/FarmaBot/">FarmaBot</a></h3>
           <p class="project-impact" data-i18n="projects.farmabot.impact">Atendimento WhatsApp end-to-end com handoff para humano</p>
           <p data-i18n-html="projects.farmabot.cardDesc"></p>
@@ -1424,7 +1634,7 @@
         </article>
         <article class="project-card">
           <div class="project-meta"><span class="domain-tag">IA</span><span class="domain-tag highlight">EdTech</span></div>
-          <span class="emoji">🎓</span>
+          <span class="p-icon" aria-hidden="true"><svg class="i"><use href="#i-cap"/></svg></span>
           <h3><a href="https://github.com/RafaelMastrangelli/TreinaMais">TreinaMais</a></h3>
           <p class="project-impact" data-i18n="projects.treina.impact">Cursos online com IA para conteúdo e moderação</p>
           <p data-i18n-html="projects.treina.desc"></p>
@@ -1432,7 +1642,7 @@
         </article>
         <article class="project-card">
           <div class="project-meta"><span class="domain-tag">IA</span><span class="domain-tag highlight">Automação</span></div>
-          <span class="emoji">🤖</span>
+          <span class="p-icon" aria-hidden="true"><svg class="i"><use href="#i-bot"/></svg></span>
           <h3><a href="https://github.com/RafaelMastrangelli/ErnandesBot">ErnandesBot</a></h3>
           <p class="project-impact" data-i18n="projects.ernandes.impact">Documentação automática de repositórios com LLM</p>
           <p data-i18n-html="projects.ernandes.desc"></p>
@@ -1440,7 +1650,7 @@
         </article>
         <article class="project-card">
           <div class="project-meta"><span class="domain-tag">SaaS</span><span class="domain-tag highlight">E-commerce</span></div>
-          <span class="emoji">⚽</span>
+          <span class="p-icon" aria-hidden="true"><svg class="i"><use href="#i-trophy"/></svg></span>
           <h3><a href="https://github.com/RafaelMastrangelli/ES-TOP1">ES-TOP1</a></h3>
           <p class="project-impact" data-i18n="projects.es.impact">Scouting e performance de jogadores profissionais</p>
           <p data-i18n="projects.es.desc">SaaS com E-commerce, sistema de scouting e análise de performance de jogadores profissionais.</p>
@@ -1448,7 +1658,7 @@
         </article>
         <!-- <article class="project-card">
           <div class="project-meta"><span class="domain-tag highlight">Fintech</span></div>
-          <span class="emoji">📈</span>
+          <span class="p-icon" aria-hidden="true"><svg class="i"><use href="#i-trend"/></svg></span>
           <h3><a href="https://github.com/RafaelMastrangelli/FinanceHub">FinanceHub</a></h3>
           <p class="project-impact" data-i18n="projects.finance.impact">Visualização de dados e gestão de portfólio</p>
           <p data-i18n="projects.finance.desc">Dashboard de investimentos com visualização de dados financeiros e gestão de portfólio.</p>
@@ -1460,7 +1670,7 @@
     <section id="experiencia" class="reveal">
       <div class="section-header">
         <span class="section-num">04 //</span>
-        <div class="icon">💼</div>
+        <div class="icon" aria-hidden="true"><svg class="i"><use href="#i-briefcase"/></svg></div>
         <div>
           <h2 data-i18n="exp.title">Experiência</h2>
           <p data-i18n="exp.subtitle">Trajetória profissional</p>
@@ -1473,7 +1683,7 @@
             <div class="timeline-main">
               <span class="timeline-company">Servimed Comercial LTDA</span>
               <span class="timeline-role" data-i18n="exp.servimed.role">Analista de Sistemas Pleno</span>
-              <span class="timeline-context" data-i18n="exp.servimed.ctx">Sistemas corporativos B2B   distribuição farmacêutica e hospitalar</span>
+              <span class="timeline-context" data-i18n="exp.servimed.ctx">Sistemas corporativos B2B — distribuição farmacêutica e hospitalar</span>
               <ul class="timeline-bullets">
                 <li data-i18n-html="exp.servimed.b1">Desenvolvimento da <strong>API de Integração SH</strong> com <strong>NestJS</strong> e <strong>Oracle</strong> (middleware HUMA, sync de cotações/pedidos e webhooks).</li>
                 <li data-i18n-html="exp.servimed.b2">Evolução do Portal Empresarial: API REST com JWT, TypeSense, checkout e pedidos (<strong>Express</strong>, <strong>PostgreSQL</strong>, <strong>Redis</strong>).</li>
@@ -1512,7 +1722,7 @@
 
         <div class="section-header" style="margin: 1.5rem 0 1rem; padding-top: 0.5rem; border-top: 1px solid var(--border);">
           <span class="section-num">04b //</span>
-          <div class="icon">📈</div>
+          <div class="icon" aria-hidden="true"><svg class="i"><use href="#i-trend"/></svg></div>
           <div>
             <h2 style="font-size: 1.1rem;" data-i18n="traj.title">Trajetória</h2>
             <p data-i18n="traj.subtitle">Marcos da carreira</p>
@@ -1548,7 +1758,7 @@
     <section class="reveal">
       <div class="section-header">
         <span class="section-num">05 //</span>
-        <div class="icon">🏗️</div>
+        <div class="icon" aria-hidden="true"><svg class="i"><use href="#i-layers"/></svg></div>
         <div>
           <h2 data-i18n="arch.title">Arquitetura &amp; Boas Práticas</h2>
           <p data-i18n="arch.subtitle">Padrões e abordagens que aplico nos projetos</p>
@@ -1572,7 +1782,7 @@
 
     <section id="contato" class="cta reveal">
       <span class="section-num" style="display:block;text-align:center;margin-bottom:0.75rem;">06 //</span>
-      <h2 data-i18n="contact.title">📫 Vamos conversar?</h2>
+      <h2><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg> <span data-i18n="contact.title">Vamos conversar?</span></h2>
       <p data-i18n-html="contact.subtitle">Estou aberto a oportunidades como <strong>Full Stack</strong>, <strong>Backend</strong> ou <strong>Integrações</strong>.</p>
       <div class="badges">
         <a class="badge-linkedin" href="https://linkedin.com/in/rafael-mastrangelli-534472259" target="_blank" rel="noopener" data-i18n="contact.linkedin">Conectar no LinkedIn</a>
@@ -1582,9 +1792,9 @@
       </div>
     </section>
 
-  </div>
+  </main>
 
-  <button class="scroll-top" id="scrollTop" aria-label="Voltar ao topo">↑</button>
+  <button class="scroll-top" id="scrollTop" aria-label="Voltar ao topo" data-i18n-aria="a11y.top"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg></button>
 
   <script>
     const i18n = {
@@ -1596,7 +1806,8 @@
         'nav.contact': 'Contato',
         'hero.greeting': 'profile',
         'hero.subtitle': 'Full Stack · Integrações · IA & Automação',
-        'hero.experience': '💼 5 anos de experiência',
+        'hero.experience': '5 anos de experiência',
+        'hero.education': 'Sistemas de Informação (ITE)',
         'hero.openToWork': 'Open to work',
         'hero.cv': 'Currículo',
         'metrics.years': 'anos de experiência',
@@ -1605,17 +1816,17 @@
         'metrics.sector': 'Pharma & Hospitalar',
         'about.title': 'Sobre mim',
         'about.subtitle': 'Quem sou e o que faço no dia a dia',
-        'about.p1': 'Software Engineer / Desenvolvedor Full Stack com <strong>5 anos de experiência</strong> no desenvolvimento e sustentação de aplicações web, APIs e sistemas corporativos   com foco em <strong>backend</strong>, <strong>integrações</strong> e <strong>arquitetura de software</strong>.',
-        'about.p2': 'Atuo em modernização de legados, desenvolvimento de novas funcionalidades e MVPs, integrações entre sistemas, infraestrutura e automação de processos   incluindo soluções com <strong>IA</strong>   usando metodologias ágeis (<strong>Scrum/Kanban</strong>) e práticas de <strong>CI/CD</strong>.',
+        'about.p1': 'Software Engineer / Desenvolvedor Full Stack com <strong>5 anos de experiência</strong> no desenvolvimento e sustentação de aplicações web, APIs e sistemas corporativos — com foco em <strong>backend</strong>, <strong>integrações</strong> e <strong>arquitetura de software</strong>.',
+        'about.p2': 'Atuo em modernização de legados, desenvolvimento de novas funcionalidades e MVPs, integrações entre sistemas, infraestrutura e automação de processos — incluindo soluções com <strong>IA</strong> — usando metodologias ágeis (<strong>Scrum/Kanban</strong>) e práticas de <strong>CI/CD</strong>.',
         'about.p3': 'Atualmente como <strong>Analista de Sistemas Pleno</strong> na <strong>Servimed</strong>, desenvolvendo e mantendo plataformas B2B de distribuição farmacêutica e hospitalar: APIs de integração, portais empresariais e evolução de sistemas críticos.',
         'stack.title': 'Stack & Ferramentas',
         'stack.subtitle': 'Tecnologias que uso no dia a dia',
         'projects.featured.title': 'Projeto em Destaque',
-        'projects.featured.subtitle': 'AimJob   SaaS de carreira com IA',
+        'projects.featured.subtitle': 'AimJob — SaaS de carreira com IA',
         'projects.featured.label': '✦ Destaque',
         'projects.aimjob.quote': 'Monólito modular multi-tenant: captura de vagas, inbox CRM, match CV×vaga e planos de estudo com <strong>IA</strong>.',
-        'projects.aimjob.impact': 'Captura LinkedIn/Gupy, match, LLM e billing Stripe   em produção',
-        'projects.aimjob.desc': 'O <strong><a href="https://aimjob.cloud/" style="color: var(--accent); text-decoration: none;" target="_blank" rel="noopener">AimJob</a></strong> é um SaaS de carreira: busca vagas no LinkedIn e Gupy, centraliza no inbox CRM, faz match CV×vaga, notifica no Telegram e gera planos de estudo + pré-entrevista com voz   com billing Stripe e arquitetura Clean/DDD.',
+        'projects.aimjob.impact': 'Captura LinkedIn/Gupy, match, LLM e billing Stripe — em produção',
+        'projects.aimjob.desc': 'O <strong><a href="https://aimjob.cloud/" class="inline-link" target="_blank" rel="noopener">AimJob</a></strong> é um SaaS de carreira: busca vagas no LinkedIn e Gupy, centraliza no inbox CRM, faz match CV×vaga, notifica no Telegram e gera planos de estudo + pré-entrevista com voz — com billing Stripe e arquitetura Clean/DDD.',
         'projects.aimjob.featuresTitle': 'Principais funcionalidades:',
         'projects.aimjob.f1': 'Captura multi-fonte (<strong>LinkedIn</strong> via Playwright + <strong>Gupy</strong>) com fila async',
         'projects.aimjob.f2': 'Inbox CRM multi-tenant: status, notas e fluxo de candidatura',
@@ -1668,12 +1879,19 @@
         'traj.2025': 'Pleno · Servimed',
         'arch.title': 'Arquitetura & Boas Práticas',
         'arch.subtitle': 'Padrões e abordagens que aplico nos projetos',
-        'contact.title': '📫 Vamos conversar?',
+        'contact.title': 'Vamos conversar?',
         'contact.subtitle': 'Estou aberto a oportunidades como <strong>Full Stack</strong>, <strong>Backend</strong> ou <strong>Integrações</strong>.',
         'contact.linkedin': 'Conectar no LinkedIn',
         'contact.cv': 'Currículo',
         'contact.email': 'Enviar Email',
-        'terminal.cmd': 'npm run portfolio'
+        'terminal.cmd': 'npm run portfolio',
+        'a11y.skip': 'Pular para o conteúdo',
+        'a11y.top': 'Voltar ao topo',
+        'a11y.menu': 'Abrir menu',
+        'a11y.menuClose': 'Fechar menu',
+        'a11y.lang': 'Idioma',
+        'a11y.toDark': 'Mudar para tema escuro',
+        'a11y.toLight': 'Mudar para tema claro'
       },
       en: {
         'nav.about': 'About',
@@ -1683,7 +1901,8 @@
         'nav.contact': 'Contact',
         'hero.greeting': 'profile',
         'hero.subtitle': 'Full Stack · Integrations · AI & Automation',
-        'hero.experience': '💼 5 years of experience',
+        'hero.experience': '5 years of experience',
+        'hero.education': 'Information Systems (ITE)',
         'hero.openToWork': 'Open to work',
         'hero.cv': 'Resume',
         'metrics.years': 'years of experience',
@@ -1693,16 +1912,16 @@
         'about.title': 'About me',
         'about.subtitle': 'Who I am and what I do day to day',
         'about.p1': 'Software Engineer with <strong>5 years of experience</strong> in <strong>Full Stack</strong> development, building scalable web applications, system integrations, and <strong>Artificial Intelligence</strong> solutions.',
-        'about.p2': 'I work on <strong>legacy system modernization</strong>, <strong>API</strong> development, software architecture, and process automation   focused on delivering business value with clean, testable, and well-documented code.',
+        'about.p2': 'I work on <strong>legacy system modernization</strong>, <strong>API</strong> development, software architecture, and process automation — focused on delivering business value with clean, testable, and well-documented code.',
         'about.p3': 'Currently a <strong>Mid Level Systems Analyst</strong> at <strong>Servimed</strong>, leading MVPs, integrations, and architecture improvements on B2B platforms in the pharmaceutical and healthcare sector.',
         'stack.title': 'Stack & Tools',
         'stack.subtitle': 'Technologies I use daily',
         'projects.featured.title': 'Featured Project',
-        'projects.featured.subtitle': 'AimJob   AI-powered career SaaS',
+        'projects.featured.subtitle': 'AimJob — AI-powered career SaaS',
         'projects.featured.label': '✦ Featured',
         'projects.aimjob.quote': 'Modular multi-tenant monolith: job capture, CRM inbox, CV×job match, and study plans with <strong>AI</strong>.',
-        'projects.aimjob.impact': 'LinkedIn/Gupy capture, match, LLM, and Stripe billing   live in production',
-        'projects.aimjob.desc': '<strong><a href="https://aimjob.cloud/" style="color: var(--accent); text-decoration: none;" target="_blank" rel="noopener">AimJob</a></strong> is a career SaaS: discovers roles on LinkedIn and Gupy, centralizes them in a CRM inbox, matches CV×job, notifies via Telegram, and generates study plans + voice pre-interviews   with Stripe billing and Clean/DDD architecture.',
+        'projects.aimjob.impact': 'LinkedIn/Gupy capture, match, LLM, and Stripe billing — live in production',
+        'projects.aimjob.desc': '<strong><a href="https://aimjob.cloud/" class="inline-link" target="_blank" rel="noopener">AimJob</a></strong> is a career SaaS: discovers roles on LinkedIn and Gupy, centralizes them in a CRM inbox, matches CV×job, notifies via Telegram, and generates study plans + voice pre-interviews — with Stripe billing and Clean/DDD architecture.',
         'projects.aimjob.featuresTitle': 'Key features:',
         'projects.aimjob.f1': 'Multi-source capture (<strong>LinkedIn</strong> via Playwright + <strong>Gupy</strong>) with async workers',
         'projects.aimjob.f2': 'Multi-tenant CRM inbox: status, notes, and application workflow',
@@ -1755,27 +1974,58 @@
         'traj.2025': 'Mid Level · Servimed',
         'arch.title': 'Architecture & Best Practices',
         'arch.subtitle': 'Patterns and approaches I apply in projects',
-        'contact.title': '📫 Let\'s talk?',
+        'contact.title': 'Let\'s talk?',
         'contact.subtitle': 'Open to opportunities as <strong>Full Stack</strong>, <strong>Backend</strong>, or <strong>Integrations</strong>.',
         'contact.linkedin': 'Connect on LinkedIn',
         'contact.cv': 'Resume',
         'contact.email': 'Send Email',
         'contact.quote': 'I turn complexity into software that works — from legacy to AI.',
-        'terminal.cmd': 'npm run portfolio'
+        'terminal.cmd': 'npm run portfolio',
+        'a11y.skip': 'Skip to content',
+        'a11y.top': 'Back to top',
+        'a11y.menu': 'Open menu',
+        'a11y.menuClose': 'Close menu',
+        'a11y.lang': 'Language',
+        'a11y.toDark': 'Switch to dark theme',
+        'a11y.toLight': 'Switch to light theme'
       }
     };
 
-    let currentLang = localStorage.getItem('lang') || 'pt';
+    const store = {
+      get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } },
+      set(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
+    };
+
+    const root = document.documentElement;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let currentLang = store.get('lang') === 'en' ? 'en' : 'pt';
 
     const cvFiles = {
       pt: 'CV — Rafael Mastrangelli.pdf',
       en: 'Resume — Rafael Mastrangelli.pdf'
     };
 
+    const nav = document.getElementById('nav');
+    const themeBtn = document.getElementById('themeBtn');
+    const menuBtn = document.getElementById('menuBtn');
+
+    function syncThemeButton() {
+      const dark = root.dataset.theme !== 'light';
+      themeBtn.querySelector('use').setAttribute('href', dark ? '#i-sun' : '#i-moon');
+      themeBtn.setAttribute('aria-label', i18n[currentLang][dark ? 'a11y.toLight' : 'a11y.toDark']);
+    }
+
+    function setMenu(open) {
+      nav.classList.toggle('menu-open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.querySelector('use').setAttribute('href', open ? '#i-x' : '#i-menu');
+      menuBtn.setAttribute('aria-label', i18n[currentLang][open ? 'a11y.menuClose' : 'a11y.menu']);
+    }
+
     function applyLang(lang) {
       currentLang = lang;
-      localStorage.setItem('lang', lang);
-      document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+      store.set('lang', lang);
+      root.lang = lang === 'pt' ? 'pt-BR' : 'en';
 
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const key = el.dataset.i18n;
@@ -1787,19 +2037,54 @@
         if (i18n[lang][key]) el.innerHTML = i18n[lang][key];
       });
 
+      document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+        const key = el.dataset.i18nAria;
+        if (i18n[lang][key]) el.setAttribute('aria-label', i18n[lang][key]);
+      });
+
       document.querySelectorAll('.badge-cv').forEach((el) => {
         el.href = encodeURIComponent(cvFiles[lang]);
       });
 
       document.querySelectorAll('.lang-btn').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.lang === lang);
+        const active = btn.dataset.lang === lang;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', String(active));
       });
 
+      syncThemeButton();
+      setMenu(nav.classList.contains('menu-open'));
       typeTerminal(i18n[lang]['terminal.cmd']);
     }
 
     document.querySelectorAll('.lang-btn').forEach((btn) => {
       btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+    });
+
+    themeBtn.addEventListener('click', () => {
+      const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+      root.dataset.theme = next;
+      store.set('theme', next);
+      syncThemeButton();
+    });
+
+    window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
+      if (store.get('theme')) return;
+      root.dataset.theme = e.matches ? 'light' : 'dark';
+      syncThemeButton();
+    });
+
+    menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('menu-open')));
+
+    document.addEventListener('click', (e) => {
+      if (nav.classList.contains('menu-open') && !nav.contains(e.target)) setMenu(false);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && nav.classList.contains('menu-open')) {
+        setMenu(false);
+        menuBtn.focus();
+      }
     });
 
     const terminalEl = document.getElementById('terminalCmd');
@@ -1808,6 +2093,10 @@
     function typeTerminal(text) {
       if (!terminalEl) return;
       clearTimeout(terminalTimer);
+      if (reducedMotion.matches) {
+        terminalEl.textContent = text;
+        return;
+      }
       terminalEl.textContent = '';
       let i = 0;
       const tick = () => {
@@ -1820,9 +2109,10 @@
       tick();
     }
 
-    const nav = document.getElementById('nav');
     const scrollTopBtn = document.getElementById('scrollTop');
     const navLinks = document.querySelectorAll('.nav-links a');
+
+    navLinks.forEach((link) => link.addEventListener('click', () => setMenu(false)));
 
     const onScroll = () => {
       nav.classList.toggle('scrolled', window.scrollY > 24);
@@ -1833,7 +2123,7 @@
     onScroll();
 
     scrollTopBtn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
     });
 
     const revealObserver = new IntersectionObserver((entries) => {
@@ -1850,7 +2140,10 @@
         const id = entry.target.id;
         if (!id) return;
         navLinks.forEach((link) => {
-          link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+          const active = link.getAttribute('href') === `#${id}`;
+          link.classList.toggle('active', active);
+          if (active) link.setAttribute('aria-current', 'true');
+          else link.removeAttribute('aria-current');
         });
       });
     }, { threshold: 0.35, rootMargin: `-${parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-height')) + 8}px 0px -50% 0px` });
