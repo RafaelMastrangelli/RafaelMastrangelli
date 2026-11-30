@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<!--
+  Fonte do CV. Edite o texto aqui e rode ./build.sh para gerar
+  docs/CV — Rafael Mastrangelli.pdf (?lang=pt) e docs/Resume — Rafael Mastrangelli.pdf (?lang=en).
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>CV — Rafael Mastrangelli</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=block" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 14mm 18mm 14mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font: 400 12.4px/1.55 'Open Sans', 'Segoe UI', Arial, sans-serif; color: #1f2937; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: #2563eb; text-decoration: none; }
+  b { font-weight: 700; color: #111827; }
+  ul { list-style: none; }
+
+  header { padding-bottom: 12px; border-bottom: 3.5px solid #1e3a5f; margin-bottom: 16px; }
+  h1 { font-size: 31px; font-weight: 800; letter-spacing: .01em; color: #1e3a5f; line-height: 1.15; }
+  .role { margin-top: 6px; font-size: 13.6px; font-weight: 600; color: #2563eb; }
+  .contact { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 11.6px; }
+
+  section { margin-top: 15px; }
+  h2 { font-size: 13px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: #1e3a5f; padding-bottom: 5px; border-bottom: 1px solid #e5e7eb; margin-bottom: 9px; break-after: avoid; }
+  p + p { margin-top: 6px; }
+
+  .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 28px; }
+  .skills li { line-height: 1.45; }
+  .skills b { color: #1e3a5f; }
+
+  .job + .job { margin-top: 11px; }
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; break-after: avoid; }
+  .job-head h3 { font-size: 12.8px; font-weight: 700; color: #111827; }
+  .when { white-space: nowrap; font-size: 11.8px; color: #374151; }
+  .org { font-weight: 600; color: #2563eb; margin-top: 1px; break-after: avoid; }
+  .bullets { margin-top: 4px; }
+  .bullets li { position: relative; padding-left: 21px; break-inside: avoid; }
+  .bullets li + li { margin-top: 2px; }
+  .bullets li::before { content: ''; position: absolute; left: 7px; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: #1f2937; }
+
+  .proj + .proj { margin-top: 9px; }
+  .proj { break-inside: avoid; }
+  .proj-title b { font-size: 12.6px; }
+  .proj-title a { font-size: 11px; margin-left: 4px; }
+  .stack { margin-top: 3px; font-style: italic; font-size: 11.4px; color: #374151; }
+
+  .edu { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+</style>
+</head>
+<body>
+<main id="cv"></main>
+<script>
+  const LINKS = {
+    email: 'rafadmastrangelli@gmail.com',
+    linkedin: 'https://linkedin.com/in/rafael-mastrangelli-534472259',
+    github: 'https://github.com/RafaelMastrangelli'
+  };
+
+  const CV = {
+    pt: {
+      title: 'CV — Rafael Mastrangelli',
+      role: 'Desenvolvedor Full Stack · Backend · Integrações · IA & Automação',
+      location: 'Bauru, SP · Brasil',
+      phone: '(14) 9 9877-1483',
+      h: { summary: 'Resumo profissional', skills: 'Competências técnicas', exp: 'Experiência profissional', projects: 'Projetos em destaque', edu: 'Formação acadêmica', langs: 'Idiomas' },
+      summary: [
+        'Desenvolvedor Full Stack com <b>5 anos de experiência</b> no desenvolvimento e sustentação de aplicações web, APIs e sistemas corporativos. Foco em backend, arquitetura de software e modernização de sistemas legados. Atualmente desenvolvo ferramentas de IA e automação para o time de engenharia da Ela Decora, depois de atuar em plataformas B2B dos setores farmacêutico e hospitalar.',
+        'Experiência em .NET, Node.js/NestJS, PHP, Vue.js, React/Next.js e Angular, além de bancos Oracle, PostgreSQL e SQL Server. Atuo no desenvolvimento de novas funcionalidades e MVPs, integrações entre sistemas, migração de versões, infraestrutura, automação de processos e soluções com IA (OpenAI, Claude, n8n, RAG), com metodologias ágeis (Scrum/Kanban) e práticas de CI/CD.'
+      ],
+      skills: [
+        ['Linguagens', 'C#, TypeScript, JavaScript, PHP, HTML, CSS, SQL, T-SQL'],
+        ['Backend', '.NET, ASP.NET MVC, NestJS, Node.js, Express, Fastify, PHP, Laravel'],
+        ['Frontend', 'Vue.js, Next.js, React, Angular, AngularJS, Tailwind CSS, Vuetify'],
+        ['APIs & Integrações', 'REST, SOAP, WebServices, gRPC, Swagger, RabbitMQ, BullMQ, n8n'],
+        ['Banco de Dados', 'Oracle, PostgreSQL (pgvector), SQL Server, MySQL, MongoDB, Redis'],
+        ['ORMs', 'Entity Framework, Dapper, TypeORM, Prisma, Kysely'],
+        ['Infraestrutura', 'Linux/Ubuntu, Docker, Nginx, Caddy, IIS, KVM, AWS (EC2, S3), Azure, OCI, Git, PM2'],
+        ['Arquitetura', 'Clean Architecture, DDD, MVC/MVVM, TDD, Microsserviços'],
+        ['IA & Automação', 'Agentes de IA, LLMs, IA Generativa, RAG, MCP, OpenAI API, Claude API, Claude Code, Cursor, automação de workflows, análise e documentação de código'],
+        ['Testes', 'TDD, Vitest, Testcontainers, testes de integração e automatizados']
+      ],
+      jobs: [
+        { role: 'Desenvolvedor Full Stack', when: 'Out/2026 – Atual', org: 'Ela Decora', bullets: [
+          'Desenvolvimento de ferramentas internas de IA e automação para o time de engenharia.',
+          '<b>Bot de revisão de Pull Requests</b>: analisa código, testes e regras de arquitetura e publica o resultado como status check obrigatório no GitHub (TypeScript, Fastify, BullMQ, PostgreSQL/pgvector, Claude).',
+          '<b>Orquestração de workflows</b> com n8n: webhooks do GitHub, revisão automática e publicação do resultado (PostgreSQL, Redis, Caddy, Docker Compose).',
+          '<b>Servidor MCP de memória compartilhada</b> entre os agentes de IA do time, com busca semântica por embeddings locais (TypeScript, Fastify, pgvector).',
+          '<b>Plugin do Claude Code</b> que padroniza a criação e o desenvolvimento de projetos com agentes de IA, com etapas aprovadas por humanos.',
+          'TDD com Vitest e Testcontainers e proteções contra agentes alterarem arquivos de controle do CI.'
+        ] },
+        { role: 'Analista de Sistemas Pleno', when: 'Nov/2025 – Out/2026', org: 'Servimed Comercial LTDA — Bauru, SP', bullets: [
+          'Desenvolvimento e manutenção de sistemas corporativos B2B para distribuição farmacêutica e hospitalar.',
+          'Criação da <b>API de Integração SH</b> (NestJS + Oracle): middleware entre sistema distribuidor e plataformas externas (HUMA), com sync automática de cotações, pedidos e webhooks.',
+          'Suporte ao desenvolvimento do <b>Novo Portal Empresarial</b>: API REST com JWT, busca TypeSense, pré-carrinho, checkout e pedidos (Express, PostgreSQL, Redis).',
+          'Integração do <b>Sistema Hospitalar</b>: cotações, pedidos, PDC e integrações Bionexo, Apoio e GTPlan (.NET Core + Vue.js + Oracle).',
+          'Evolução do <b>Portal de Devolução</b>: workflow de ocorrências, aprovações, romaneios e integração Comprovei (PHP 8 + Oracle + AWS S3).',
+          '<b>AI Doc Agent</b>: agente de IA que processa webhooks Git e gera documentação técnica automaticamente (Node.js + OpenAI).',
+          'Modernização de legados, testes automatizados e melhorias de arquitetura.'
+        ] },
+        { role: 'Desenvolvedor Full Stack', when: 'Abr/2023 – Jun/2025', org: 'Moovefy — Bauru, SP', bullets: [
+          'Desenvolvimento e manutenção de aplicações web com .NET e Vue.js.',
+          'Integração de APIs REST internas e de terceiros.',
+          'Atuação com Laravel, Node.js e AngularJS.',
+          'Aplicação de Clean Architecture, DDD, MVC e MVVM.'
+        ] },
+        { role: 'Estagiário em Desenvolvimento Web', when: 'Dez/2021 – Jun/2023', org: 'Moovefy — Bauru, SP', bullets: [
+          'Suporte ao desenvolvimento de aplicações web em .NET e Vue.js.',
+          'Correções, melhorias e manutenção de sistemas em produção.',
+          'Integração de serviços via APIs REST.'
+        ] }
+      ],
+      projects: [
+        { name: 'AimJob — Plataforma SaaS de Busca, Match e Entrevistas de Vagas', url: 'https://aimjob.cloud', label: 'https://aimjob.cloud',
+          desc: 'Monólito modular multi-tenant: captura de vagas (LinkedIn/Gupy), inbox CRM, match CV×vaga, planos de estudo com LLM, alertas Telegram e billing com Stripe.',
+          stack: 'NestJS · Next.js · TypeScript · PostgreSQL · Prisma · BullMQ · Playwright · Stripe · Clean Architecture / DDD' },
+        { name: 'FarmaBot — Chatbot de Farmácia via WhatsApp', url: 'https://rafaelmastrangelli.github.io/FarmaBot/', label: 'https://rafaelmastrangelli.github.io/FarmaBot/',
+          desc: 'Bot de atendimento com catálogo, carrinho, checkout, handoff humano e dashboard de métricas.',
+          stack: 'n8n · OpenAI GPT-4o · Z-API · React · Express · PostgreSQL' },
+        { name: 'TreinaMais — Plataforma de Cursos com IA', url: 'https://github.com/RafaelMastrangelli/TreinaMais', label: 'github.com/RafaelMastrangelli/TreinaMais',
+          desc: 'Plataforma de cursos online com IA: geração de resumos (OpenAI), capas (Leonardo.AI), moderação e análise de sentimentos.',
+          stack: '.NET 10 · React 19 · TypeScript · JWT · Swagger · EF Core' }
+      ],
+      edu: { degree: 'Bacharelado em Sistemas de Informação', school: 'Instituição Toledo de Ensino (ITE) — Bauru, SP', when: 'Fev/2020 – Jul/2024' },
+      langs: '<b>Português:</b> Nativo&nbsp;&nbsp;|&nbsp;&nbsp;<b>Inglês:</b> Intermediário (leitura técnica e comunicação)'
+    },
+
+    en: {
+      title: 'Resume — Rafael Mastrangelli',
+      role: 'Full Stack Developer · Backend · Integrations · AI & Automation',
+      location: 'Bauru, SP · Brazil',
+      phone: '+55 (14) 9 9877-1483',
+      h: { summary: 'Professional summary', skills: 'Technical skills', exp: 'Professional experience', projects: 'Featured projects', edu: 'Education', langs: 'Languages' },
+      summary: [
+        'Full Stack Developer with <b>5 years of experience</b> building and maintaining web applications, APIs, and enterprise systems. Focused on backend, software architecture, and legacy modernization. Currently building AI and automation tools for the engineering team at Ela Decora, after working on B2B platforms in the pharmaceutical and hospital sectors.',
+        'Experienced with .NET, Node.js/NestJS, PHP, Vue.js, React/Next.js, and Angular, as well as Oracle, PostgreSQL, and SQL Server. I work on new features and MVPs, system integrations, version migrations, infrastructure, process automation, and AI solutions (OpenAI, Claude, n8n, RAG), using agile methodologies (Scrum/Kanban) and CI/CD practices.'
+      ],
+      skills: [
+        ['Languages', 'C#, TypeScript, JavaScript, PHP, HTML, CSS, SQL, T-SQL'],
+        ['Backend', '.NET, ASP.NET MVC, NestJS, Node.js, Express, Fastify, PHP, Laravel'],
+        ['Frontend', 'Vue.js, Next.js, React, Angular, AngularJS, Tailwind CSS, Vuetify'],
+        ['APIs & Integrations', 'REST, SOAP, Web Services, gRPC, Swagger, RabbitMQ, BullMQ, n8n'],
+        ['Databases', 'Oracle, PostgreSQL (pgvector), SQL Server, MySQL, MongoDB, Redis'],
+        ['ORMs', 'Entity Framework, Dapper, TypeORM, Prisma, Kysely'],
+        ['Infrastructure', 'Linux/Ubuntu, Docker, Nginx, Caddy, IIS, KVM, AWS (EC2, S3), Azure, OCI, Git, PM2'],
+        ['Architecture', 'Clean Architecture, DDD, MVC/MVVM, TDD, Microservices'],
+        ['AI & Automation', 'AI Agents, LLMs, Generative AI, RAG, MCP, OpenAI API, Claude API, Claude Code, Cursor, workflow automation, code analysis & documentation'],
+        ['Testing', 'TDD, Vitest, Testcontainers, integration and automated tests']
+      ],
+      jobs: [
+        { role: 'Full Stack Developer', when: 'Oct/2026 – Present', org: 'Ela Decora', bullets: [
+          'Building internal AI and automation tools for the engineering team.',
+          '<b>Pull Request review bot</b>: checks code, tests, and architecture rules and reports the result as a required GitHub status check (TypeScript, Fastify, BullMQ, PostgreSQL/pgvector, Claude).',
+          '<b>Workflow orchestration</b> with n8n: GitHub webhooks, automated review, and result publishing (PostgreSQL, Redis, Caddy, Docker Compose).',
+          '<b>Shared-memory MCP server</b> for the team’s AI agents, with semantic search over local embeddings (TypeScript, Fastify, pgvector).',
+          '<b>Claude Code plugin</b> that standardizes how projects are created and developed with AI agents, with human-approved stages.',
+          'TDD with Vitest and Testcontainers, plus safeguards that stop agents from tampering with CI control files.'
+        ] },
+        { role: 'Systems Analyst (Mid-level)', when: 'Nov/2025 – Oct/2026', org: 'Servimed Comercial LTDA — Bauru, SP', bullets: [
+          'Development and maintenance of B2B enterprise systems for pharmaceutical and hospital distribution.',
+          'Built the <b>SH Integration API</b> (NestJS + Oracle): middleware between the distributor system and external platforms (HUMA), with automated sync of quotes, orders, and webhooks.',
+          'Contributed to the <b>New Business Portal</b>: REST API with JWT, TypeSense search, pre-cart, checkout, and orders (Express, PostgreSQL, Redis).',
+          '<b>Hospital System</b> integration: quotes, orders, PDC, and integrations with Bionexo, Apoio, and GTPlan (.NET Core + Vue.js + Oracle).',
+          'Evolved the <b>Returns Portal</b>: occurrence workflows, approvals, packing slips, and Comprovei integration (PHP 8 + Oracle + AWS S3).',
+          '<b>AI Doc Agent</b>: AI agent that processes Git webhooks and generates technical documentation automatically (Node.js + OpenAI).',
+          'Legacy modernization, automated testing, and architecture improvements.'
+        ] },
+        { role: 'Full Stack Developer', when: 'Apr/2023 – Jun/2025', org: 'Moovefy — Bauru, SP', bullets: [
+          'Developed and maintained web applications with .NET and Vue.js.',
+          'Integrated internal and third-party REST APIs.',
+          'Worked with Laravel, Node.js, and AngularJS.',
+          'Applied Clean Architecture, DDD, MVC, and MVVM.'
+        ] },
+        { role: 'Web Development Intern', when: 'Dec/2021 – Jun/2023', org: 'Moovefy — Bauru, SP', bullets: [
+          'Supported development of web applications with .NET and Vue.js.',
+          'Bug fixes, improvements, and maintenance of production systems.',
+          'Integrated services via REST APIs.'
+        ] }
+      ],
+      projects: [
+        { name: 'AimJob — SaaS Platform for Job Search, Match & Interviews', url: 'https://aimjob.cloud', label: 'https://aimjob.cloud',
+          desc: 'Multi-tenant modular monolith: job capture (LinkedIn/Gupy), CRM inbox, CV×job matching, LLM study plans, Telegram alerts, and Stripe billing.',
+          stack: 'NestJS · Next.js · TypeScript · PostgreSQL · Prisma · BullMQ · Playwright · Stripe · Clean Architecture / DDD' },
+        { name: 'FarmaBot — Pharmacy Chatbot via WhatsApp', url: 'https://rafaelmastrangelli.github.io/FarmaBot/', label: 'https://rafaelmastrangelli.github.io/FarmaBot/',
+          desc: 'Customer-service bot with catalog, cart, checkout, human handoff, and metrics dashboard.',
+          stack: 'n8n · OpenAI GPT-4o · Z-API · React · Express · PostgreSQL' },
+        { name: 'TreinaMais — AI-Powered Course Platform', url: 'https://github.com/RafaelMastrangelli/TreinaMais', label: 'github.com/RafaelMastrangelli/TreinaMais',
+          desc: 'Online course platform with AI: summary generation (OpenAI), cover images (Leonardo.AI), moderation, and sentiment analysis.',
+          stack: '.NET 10 · React 19 · TypeScript · JWT · Swagger · EF Core' }
+      ],
+      edu: { degree: 'Bachelor’s Degree in Information Systems', school: 'Instituição Toledo de Ensino (ITE) — Bauru, SP', when: 'Feb/2020 – Jul/2024' },
+      langs: '<b>Portuguese:</b> Native&nbsp;&nbsp;|&nbsp;&nbsp;<b>English:</b> Intermediate (technical reading and communication)'
+    }
+  };
+
+  const lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'pt';
+  const c = CV[lang];
+  document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
+  document.title = c.title;
+
+  document.getElementById('cv').innerHTML = `
+    <header>
+      <h1>RAFAEL MASTRANGELLI</h1>
+      <p class="role">${c.role}</p>
+      <p class="contact">
+        <span>${c.location}</span><span>${c.phone}</span>
+        <a href="mailto:${LINKS.email}">${LINKS.email}</a>
+        <a href="${LINKS.linkedin}">LinkedIn</a>
+        <a href="${LINKS.github}">GitHub</a>
+      </p>
+    </header>
+
+    <section><h2>${c.h.summary}</h2>${c.summary.map((p) => `<p>${p}</p>`).join('')}</section>
+
+    <section><h2>${c.h.skills}</h2>
+      <ul class="skills">${c.skills.map(([k, v]) => `<li><b>${k}:</b> ${v}</li>`).join('')}</ul>
+    </section>
+
+    <section><h2>${c.h.exp}</h2>
+      ${c.jobs.map((j) => `
+        <div class="job">
+          <div class="job-head"><h3>${j.role}</h3><span class="when">${j.when}</span></div>
+          <p class="org">${j.org}</p>
+          <ul class="bullets">${j.bullets.map((b) => `<li>${b}</li>`).join('')}</ul>
+        </div>`).join('')}
+    </section>
+
+    <section><h2>${c.h.projects}</h2>
+      ${c.projects.map((p) => `
+        <div class="proj">
+          <p class="proj-title"><b>${p.name}</b> <a href="${p.url}">${p.label}</a></p>
+          <p>${p.desc}</p>
+          <p class="stack">Stack: ${p.stack}</p>
+        </div>`).join('')}
+    </section>
+
+    <section><h2>${c.h.edu}</h2>
+      <div class="edu"><b>${c.edu.degree}</b><span class="when">${c.edu.when}</span></div>
+      <p>${c.edu.school}</p>
+    </section>
+
+    <section><h2>${c.h.langs}</h2><p>${c.langs}</p></section>`;
+</script>
+</body>
+</html>

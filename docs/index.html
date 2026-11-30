@@ -1121,7 +1121,7 @@
 
     @media (min-width: 640px) {
       .traj-grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(4, 1fr);
       }
     }
 
@@ -1474,7 +1474,7 @@
           <span class="metric-label" data-i18n="metrics.years">anos de experiência</span>
         </div>
         <div class="metric">
-          <span class="metric-value">2</span>
+          <span class="metric-value">3</span>
           <span class="metric-label" data-i18n="metrics.companies">empresas</span>
         </div>
         <div class="metric">
@@ -1501,7 +1501,7 @@
         <div class="card about-text">
           <p data-i18n-html="about.p1">Software Engineer / Desenvolvedor Full Stack com <strong>5 anos de experiência</strong> no desenvolvimento e sustentação de aplicações web, APIs e sistemas corporativos — com foco em <strong>backend</strong>, <strong>integrações</strong> e <strong>arquitetura de software</strong>.</p>
           <p data-i18n-html="about.p2">Atuo em modernização de legados, desenvolvimento de novas funcionalidades e MVPs, integrações entre sistemas, infraestrutura e automação de processos — incluindo soluções com <strong>IA</strong> — usando metodologias ágeis (<strong>Scrum/Kanban</strong>) e práticas de <strong>CI/CD</strong>.</p>
-          <p data-i18n-html="about.p3">Atualmente como <strong>Analista de Sistemas Pleno</strong> na <strong>Servimed</strong>, desenvolvendo e mantendo plataformas B2B de distribuição farmacêutica e hospitalar: APIs de integração, portais empresariais e evolução de sistemas críticos.</p>
+          <p data-i18n-html="about.p3">Atualmente sou <strong>Desenvolvedor Full Stack</strong> na <strong>Ela Decora</strong>, criando ferramentas de IA e automação para o time de engenharia: revisão automática de código, orquestração de workflows e agentes de desenvolvimento. Antes, atuei em plataformas B2B de distribuição farmacêutica e hospitalar na <strong>Servimed</strong>.</p>
         </div>
         <div class="code-window">
           <div class="code-header">
@@ -1679,7 +1679,21 @@
       <div class="card">
         <div class="timeline">
           <div class="timeline-item current">
-            <span class="timeline-period">Nov 2025 – <span data-i18n="exp.current">Atual</span></span>
+            <span class="timeline-period"><span data-i18n="exp.ela.start">Out 2026</span> – <span data-i18n="exp.current">Atual</span></span>
+            <div class="timeline-main">
+              <span class="timeline-company">Ela Decora</span>
+              <span class="timeline-role" data-i18n="exp.ela.role">Desenvolvedor Full Stack</span>
+              <span class="timeline-context" data-i18n="exp.ela.ctx">Ferramentas internas de IA e automação para o time de engenharia</span>
+              <ul class="timeline-bullets">
+                <li data-i18n-html="exp.ela.b1"><strong>Bot de revisão de Pull Requests</strong>: analisa código, testes e regras de arquitetura e publica o resultado como status check no GitHub (<strong>TypeScript</strong>, <strong>Fastify</strong>, <strong>BullMQ</strong>, <strong>PostgreSQL/pgvector</strong>, Claude).</li>
+                <li data-i18n-html="exp.ela.b2">Orquestração de workflows com <strong>n8n</strong>: webhooks do GitHub, revisão automática e publicação do resultado (PostgreSQL, Redis, Docker).</li>
+                <li data-i18n-html="exp.ela.b3"><strong>Servidor MCP</strong> de memória compartilhada entre os agentes de IA do time, com busca semântica por embeddings locais.</li>
+                <li data-i18n-html="exp.ela.b4"><strong>Plugin do Claude Code</strong> que padroniza a criação e o desenvolvimento de projetos com agentes de IA; TDD com <strong>Vitest</strong> e Testcontainers.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-period" data-i18n="exp.servimed.period">Nov 2025 – Out 2026</span>
             <div class="timeline-main">
               <span class="timeline-company">Servimed Comercial LTDA</span>
               <span class="timeline-role" data-i18n="exp.servimed.role">Analista de Sistemas Pleno</span>
@@ -1741,15 +1755,19 @@
             <span class="traj-year">2025</span>
             <span class="traj-label" data-i18n="traj.2025">Pleno · Servimed</span>
           </div>
+          <div class="traj-item">
+            <span class="traj-year">2026</span>
+            <span class="traj-label" data-i18n="traj.2026">Full Stack · Ela Decora</span>
+          </div>
         </div>
 
         <div class="highlights">
           <h3 data-i18n="exp.highlights">Destaques recentes</h3>
           <ul>
-            <li data-i18n="exp.h1">API de Integração SH (NestJS + Oracle) com sync e webhooks</li>
-            <li data-i18n="exp.h2">Portal Empresarial: JWT, TypeSense, checkout e pedidos</li>
-            <li data-i18n="exp.h3">Integrações hospitalares Bionexo, Apoio e GTPlan</li>
-            <li data-i18n="exp.h4">AI Doc Agent e modernização do Portal de Devolução</li>
+            <li data-i18n="exp.h1">Bot de revisão de PRs com IA e regras de arquitetura (Ela Decora)</li>
+            <li data-i18n="exp.h2">Servidor MCP de memória compartilhada para agentes de IA (Ela Decora)</li>
+            <li data-i18n="exp.h3">API de Integração SH (NestJS + Oracle) com sync e webhooks (Servimed)</li>
+            <li data-i18n="exp.h4">Integrações hospitalares Bionexo, Apoio e GTPlan (Servimed)</li>
           </ul>
         </div>
       </div>
@@ -1818,7 +1836,7 @@
         'about.subtitle': 'Quem sou e o que faço no dia a dia',
         'about.p1': 'Software Engineer / Desenvolvedor Full Stack com <strong>5 anos de experiência</strong> no desenvolvimento e sustentação de aplicações web, APIs e sistemas corporativos — com foco em <strong>backend</strong>, <strong>integrações</strong> e <strong>arquitetura de software</strong>.',
         'about.p2': 'Atuo em modernização de legados, desenvolvimento de novas funcionalidades e MVPs, integrações entre sistemas, infraestrutura e automação de processos — incluindo soluções com <strong>IA</strong> — usando metodologias ágeis (<strong>Scrum/Kanban</strong>) e práticas de <strong>CI/CD</strong>.',
-        'about.p3': 'Atualmente como <strong>Analista de Sistemas Pleno</strong> na <strong>Servimed</strong>, desenvolvendo e mantendo plataformas B2B de distribuição farmacêutica e hospitalar: APIs de integração, portais empresariais e evolução de sistemas críticos.',
+        'about.p3': 'Atualmente sou <strong>Desenvolvedor Full Stack</strong> na <strong>Ela Decora</strong>, criando ferramentas de IA e automação para o time de engenharia: revisão automática de código, orquestração de workflows e agentes de desenvolvimento. Antes, atuei em plataformas B2B de distribuição farmacêutica e hospitalar na <strong>Servimed</strong>.',
         'stack.title': 'Stack & Ferramentas',
         'stack.subtitle': 'Tecnologias que uso no dia a dia',
         'projects.featured.title': 'Projeto em Destaque',
@@ -1851,6 +1869,14 @@
         'exp.title': 'Experiência',
         'exp.subtitle': 'Trajetória profissional',
         'exp.current': 'Atual',
+        'exp.ela.start': 'Out 2026',
+        'exp.ela.role': 'Desenvolvedor Full Stack',
+        'exp.ela.ctx': 'Ferramentas internas de IA e automação para o time de engenharia',
+        'exp.ela.b1': '<strong>Bot de revisão de Pull Requests</strong>: analisa código, testes e regras de arquitetura e publica o resultado como status check no GitHub (<strong>TypeScript</strong>, <strong>Fastify</strong>, <strong>BullMQ</strong>, <strong>PostgreSQL/pgvector</strong>, Claude).',
+        'exp.ela.b2': 'Orquestração de workflows com <strong>n8n</strong>: webhooks do GitHub, revisão automática e publicação do resultado (PostgreSQL, Redis, Docker).',
+        'exp.ela.b3': '<strong>Servidor MCP</strong> de memória compartilhada entre os agentes de IA do time, com busca semântica por embeddings locais.',
+        'exp.ela.b4': '<strong>Plugin do Claude Code</strong> que padroniza a criação e o desenvolvimento de projetos com agentes de IA; TDD com <strong>Vitest</strong> e Testcontainers.',
+        'exp.servimed.period': 'Nov 2025 – Out 2026',
         'exp.servimed.role': 'Analista de Sistemas Pleno',
         'exp.servimed.ctx': 'Sistemas corporativos B2B — distribuição farmacêutica e hospitalar',
         'exp.servimed.b1': 'Desenvolvimento da <strong>API de Integração SH</strong> com <strong>NestJS</strong> e <strong>Oracle</strong> (middleware HUMA, sync de cotações/pedidos e webhooks).',
@@ -1868,15 +1894,16 @@
         'exp.intern.b1': 'Desenvolvimento e manutenção com <strong>C# (.NET)</strong>, <strong>Vue.js</strong> e DevExpress (MVC + Scrum).',
         'exp.intern.b2': 'Correções, melhorias e integração de serviços via APIs REST em sistemas em produção.',
         'exp.highlights': 'Destaques recentes',
-        'exp.h1': 'API de Integração SH (NestJS + Oracle) com sync e webhooks',
-        'exp.h2': 'Portal Empresarial: JWT, TypeSense, checkout e pedidos',
-        'exp.h3': 'Integrações hospitalares Bionexo, Apoio e GTPlan',
-        'exp.h4': 'AI Doc Agent e modernização do Portal de Devolução',
+        'exp.h1': 'Bot de revisão de PRs com IA e regras de arquitetura (Ela Decora)',
+        'exp.h2': 'Servidor MCP de memória compartilhada para agentes de IA (Ela Decora)',
+        'exp.h3': 'API de Integração SH (NestJS + Oracle) com sync e webhooks (Servimed)',
+        'exp.h4': 'Integrações hospitalares Bionexo, Apoio e GTPlan (Servimed)',
         'traj.title': 'Trajetória',
         'traj.subtitle': 'Marcos da carreira',
         'traj.2021': 'Estágio · Moovefy',
         'traj.2023': 'Full Stack · Moovefy',
         'traj.2025': 'Pleno · Servimed',
+        'traj.2026': 'Full Stack · Ela Decora',
         'arch.title': 'Arquitetura & Boas Práticas',
         'arch.subtitle': 'Padrões e abordagens que aplico nos projetos',
         'contact.title': 'Vamos conversar?',
@@ -1913,7 +1940,7 @@
         'about.subtitle': 'Who I am and what I do day to day',
         'about.p1': 'Software Engineer with <strong>5 years of experience</strong> in <strong>Full Stack</strong> development, building scalable web applications, system integrations, and <strong>Artificial Intelligence</strong> solutions.',
         'about.p2': 'I work on <strong>legacy system modernization</strong>, <strong>API</strong> development, software architecture, and process automation — focused on delivering business value with clean, testable, and well-documented code.',
-        'about.p3': 'Currently a <strong>Mid Level Systems Analyst</strong> at <strong>Servimed</strong>, leading MVPs, integrations, and architecture improvements on B2B platforms in the pharmaceutical and healthcare sector.',
+        'about.p3': 'Currently a <strong>Full Stack Developer</strong> at <strong>Ela Decora</strong>, building AI and automation tools for the engineering team: automated code review, workflow orchestration, and development agents. Before that, I worked on B2B platforms for pharmaceutical and healthcare distribution at <strong>Servimed</strong>.',
         'stack.title': 'Stack & Tools',
         'stack.subtitle': 'Technologies I use daily',
         'projects.featured.title': 'Featured Project',
@@ -1946,6 +1973,14 @@
         'exp.title': 'Experience',
         'exp.subtitle': 'Professional journey',
         'exp.current': 'Present',
+        'exp.ela.start': 'Oct 2026',
+        'exp.ela.role': 'Full Stack Developer',
+        'exp.ela.ctx': 'Internal AI and automation tools for the engineering team',
+        'exp.ela.b1': '<strong>Pull request review bot</strong>: checks code, tests, and architecture rules and reports the result as a GitHub status check (<strong>TypeScript</strong>, <strong>Fastify</strong>, <strong>BullMQ</strong>, <strong>PostgreSQL/pgvector</strong>, Claude).',
+        'exp.ela.b2': 'Workflow orchestration with <strong>n8n</strong>: GitHub webhooks, automated review, and result publishing (PostgreSQL, Redis, Docker).',
+        'exp.ela.b3': '<strong>MCP server</strong> providing shared memory for the team’s AI agents, with semantic search over local embeddings.',
+        'exp.ela.b4': '<strong>Claude Code plugin</strong> that standardizes how projects are created and developed with AI agents; TDD with <strong>Vitest</strong> and Testcontainers.',
+        'exp.servimed.period': 'Nov 2025 – Oct 2026',
         'exp.servimed.role': 'Mid Level Systems Analyst',
         'exp.servimed.ctx': 'B2B enterprise systems — pharmaceutical and healthcare distribution',
         'exp.servimed.b1': 'Built the <strong>SH Integration API</strong> with <strong>NestJS</strong> and <strong>Oracle</strong> (HUMA middleware, quote/order sync, and webhooks).',
@@ -1963,15 +1998,16 @@
         'exp.intern.b1': 'Development and maintenance with <strong>C# (.NET)</strong>, <strong>Vue.js</strong>, and DevExpress (MVC + Scrum).',
         'exp.intern.b2': 'Bug fixes, improvements, and REST API integrations on production systems.',
         'exp.highlights': 'Recent highlights',
-        'exp.h1': 'SH Integration API (NestJS + Oracle) with sync and webhooks',
-        'exp.h2': 'Enterprise Portal: JWT, TypeSense, checkout, and orders',
-        'exp.h3': 'Hospital integrations with Bionexo, Apoio, and GTPlan',
-        'exp.h4': 'AI Doc Agent and Returns Portal modernization',
+        'exp.h1': 'AI pull request review bot with architecture rules (Ela Decora)',
+        'exp.h2': 'Shared-memory MCP server for AI agents (Ela Decora)',
+        'exp.h3': 'SH Integration API (NestJS + Oracle) with sync and webhooks (Servimed)',
+        'exp.h4': 'Hospital integrations with Bionexo, Apoio, and GTPlan (Servimed)',
         'traj.title': 'Trajectory',
         'traj.subtitle': 'Career milestones',
         'traj.2021': 'Intern · Moovefy',
         'traj.2023': 'Full Stack · Moovefy',
         'traj.2025': 'Mid Level · Servimed',
+        'traj.2026': 'Full Stack · Ela Decora',
         'arch.title': 'Architecture & Best Practices',
         'arch.subtitle': 'Patterns and approaches I apply in projects',
         'contact.title': 'Let\'s talk?',
