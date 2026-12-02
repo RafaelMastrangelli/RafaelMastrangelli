@@ -62,34 +62,33 @@
   const CV = {
     pt: {
       title: 'CV — Rafael Mastrangelli',
-      role: 'Desenvolvedor Full Stack · Backend · Integrações · IA & Automação',
+      role: 'Desenvolvedor Full Stack · Backend .NET · Integrações & E-commerce · IA & Automação',
       location: 'Bauru, SP · Brasil',
       phone: '(14) 9 9877-1483',
       h: { summary: 'Resumo profissional', skills: 'Competências técnicas', exp: 'Experiência profissional', projects: 'Projetos em destaque', edu: 'Formação acadêmica', langs: 'Idiomas' },
       summary: [
-        'Desenvolvedor Full Stack com <b>5 anos de experiência</b> no desenvolvimento e sustentação de aplicações web, APIs e sistemas corporativos. Foco em backend, arquitetura de software e modernização de sistemas legados. Atualmente desenvolvo ferramentas de IA e automação para o time de engenharia da Ela Decora, depois de atuar em plataformas B2B dos setores farmacêutico e hospitalar.',
-        'Experiência em .NET, Node.js/NestJS, PHP, Vue.js, React/Next.js e Angular, além de bancos Oracle, PostgreSQL e SQL Server. Atuo no desenvolvimento de novas funcionalidades e MVPs, integrações entre sistemas, migração de versões, infraestrutura, automação de processos e soluções com IA (OpenAI, Claude, n8n, RAG), com metodologias ágeis (Scrum/Kanban) e práticas de CI/CD.'
+        'Desenvolvedor Full Stack com <b>5 anos de experiência</b> no desenvolvimento e sustentação de aplicações web, APIs e sistemas corporativos. Foco em backend, arquitetura de software e modernização de sistemas legados. Atualmente, na Ela Decora, desenvolvo em <b>C#/.NET</b> uma plataforma de DRE gerencial e precificação para e-commerces, integrada a <b>Shopify</b>, <b>Bling</b> e marketplaces, além de ferramentas de IA para o time de engenharia. Antes, atuei em plataformas B2B dos setores farmacêutico e hospitalar.',
+        'Experiência com .NET, Node.js/NestJS, PHP, Vue.js, React/Next.js e Angular, e com Oracle, PostgreSQL e SQL Server, em novas funcionalidades, MVPs, integrações, migrações, infraestrutura e soluções com IA, usando Scrum/Kanban e CI/CD.'
       ],
       skills: [
         ['Linguagens', 'C#, TypeScript, JavaScript, PHP, HTML, CSS, SQL, T-SQL'],
-        ['Backend', '.NET, ASP.NET MVC, NestJS, Node.js, Express, Fastify, PHP, Laravel'],
+        ['Backend', 'C#/.NET (.NET Core a .NET 10), ASP.NET Core, ASP.NET MVC, NestJS, Node.js, Express, Fastify, PHP, Laravel'],
         ['Frontend', 'Vue.js, Next.js, React, Angular, AngularJS, Tailwind CSS, Vuetify'],
-        ['APIs & Integrações', 'REST, SOAP, WebServices, gRPC, Swagger, RabbitMQ, BullMQ, n8n'],
-        ['Banco de Dados', 'Oracle, PostgreSQL (pgvector), SQL Server, MySQL, MongoDB, Redis'],
+        ['APIs & Integrações', 'REST, GraphQL, SOAP, WebServices, gRPC, OAuth2, JWT, Webhooks, Swagger, RabbitMQ, BullMQ, n8n'],
+        ['E-commerce & ERP', 'Shopify, Bling (API v3), Mercado Livre, Mercado Pago, Shopee, TikTok Shop, NF-e/NFC-e/CT-e, SPED'],
+        ['Banco de Dados', 'Oracle, PostgreSQL (RLS, pgvector), SQL Server, MySQL, MongoDB, Redis'],
         ['ORMs', 'Entity Framework, Dapper, TypeORM, Prisma, Kysely'],
         ['Infraestrutura', 'Linux/Ubuntu, Docker, Nginx, Caddy, IIS, KVM, AWS (EC2, S3), Azure, OCI, Git, PM2'],
-        ['Arquitetura', 'Clean Architecture, DDD, MVC/MVVM, TDD, Microsserviços'],
-        ['IA & Automação', 'Agentes de IA, LLMs, IA Generativa, RAG, MCP, OpenAI API, Claude API, Claude Code, Cursor, automação de workflows, análise e documentação de código'],
-        ['Testes', 'TDD, Vitest, Testcontainers, testes de integração e automatizados']
+        ['Arquitetura & Testes', 'Clean Architecture, DDD, MVC/MVVM, Microsserviços, TDD, xUnit, Vitest, Testcontainers, ArchUnitNET'],
+        ['IA & Automação', 'Agentes de IA, LLMs, IA Generativa, RAG, MCP, OpenAI API, Claude API, Claude Code, Cursor, automação de workflows']
       ],
       jobs: [
         { role: 'Desenvolvedor Full Stack', when: 'Out/2026 – Atual', org: 'Ela Decora', bullets: [
-          'Desenvolvimento de ferramentas internas de IA e automação para o time de engenharia.',
-          '<b>Bot de revisão de Pull Requests</b>: analisa código, testes e regras de arquitetura e publica o resultado como status check obrigatório no GitHub (TypeScript, Fastify, BullMQ, PostgreSQL/pgvector, Claude).',
-          '<b>Orquestração de workflows</b> com n8n: webhooks do GitHub, revisão automática e publicação do resultado (PostgreSQL, Redis, Caddy, Docker Compose).',
-          '<b>Servidor MCP de memória compartilhada</b> entre os agentes de IA do time, com busca semântica por embeddings locais (TypeScript, Fastify, pgvector).',
-          '<b>Plugin do Claude Code</b> que padroniza a criação e o desenvolvimento de projetos com agentes de IA, com etapas aprovadas por humanos.',
-          'TDD com Vitest e Testcontainers e proteções contra agentes alterarem arquivos de controle do CI.'
+          '<b>Plataforma de DRE gerencial para e-commerces</b>: multi-tenant, com precificação e apuração tributária. Backend em <b>C#/.NET 10</b> (ASP.NET Core, EF Core, PostgreSQL com RLS) e front em Next.js e React.',
+          '<b>Integrações com e-commerce, ERP e marketplaces</b>: conectores para <b>Shopify</b> (GraphQL Admin API), <b>Bling</b> (API v3: NF-e, contas a pagar e produtos), Mercado Livre, Mercado Pago, Shopee e TikTok Shop, com OAuth2, renovação de token, limites de requisição e retry.',
+          'Migração da coleta e do processamento de Python/Supabase para .NET, com modo de paridade entre os dois sistemas antes de cada virada; fila de jobs no PostgreSQL com worker em background e deploy em VM com Docker Compose.',
+          '<b>Fiscal</b>: leitura de XML de NF-e, NFC-e e CT-e, geração do SPED de saídas e conciliação de ICMS.',
+          'Ferramentas de IA para o time de engenharia: <b>bot de revisão de Pull Requests</b> (TypeScript, Fastify, BullMQ, pgvector, Claude), orquestração com <b>n8n</b>, <b>servidor MCP</b> de memória compartilhada entre agentes e <b>plugin do Claude Code</b>.'
         ] },
         { role: 'Analista de Sistemas Pleno', when: 'Nov/2025 – Out/2026', org: 'Servimed Comercial LTDA — Bauru, SP', bullets: [
           'Desenvolvimento e manutenção de sistemas corporativos B2B para distribuição farmacêutica e hospitalar.',
@@ -129,34 +128,33 @@
 
     en: {
       title: 'Resume — Rafael Mastrangelli',
-      role: 'Full Stack Developer · Backend · Integrations · AI & Automation',
+      role: 'Full Stack Developer · .NET Backend · Integrations & E-commerce · AI & Automation',
       location: 'Bauru, SP · Brazil',
       phone: '+55 (14) 9 9877-1483',
       h: { summary: 'Professional summary', skills: 'Technical skills', exp: 'Professional experience', projects: 'Featured projects', edu: 'Education', langs: 'Languages' },
       summary: [
-        'Full Stack Developer with <b>5 years of experience</b> building and maintaining web applications, APIs, and enterprise systems. Focused on backend, software architecture, and legacy modernization. Currently building AI and automation tools for the engineering team at Ela Decora, after working on B2B platforms in the pharmaceutical and hospital sectors.',
-        'Experienced with .NET, Node.js/NestJS, PHP, Vue.js, React/Next.js, and Angular, as well as Oracle, PostgreSQL, and SQL Server. I work on new features and MVPs, system integrations, version migrations, infrastructure, process automation, and AI solutions (OpenAI, Claude, n8n, RAG), using agile methodologies (Scrum/Kanban) and CI/CD practices.'
+        'Full Stack Developer with <b>5 years of experience</b> building and maintaining web applications, APIs, and enterprise systems. Focused on backend, software architecture, and legacy modernization. Currently at Ela Decora, building a management P&amp;L and pricing platform for e-commerce in <b>C#/.NET</b>, integrated with <b>Shopify</b>, <b>Bling</b>, and marketplaces, plus AI tools for the engineering team. Previously worked on B2B platforms in the pharmaceutical and hospital sectors.',
+        'Experienced with .NET, Node.js/NestJS, PHP, Vue.js, React/Next.js, and Angular, plus Oracle, PostgreSQL, and SQL Server, across new features, MVPs, integrations, migrations, infrastructure, and AI solutions, using Scrum/Kanban and CI/CD.'
       ],
       skills: [
         ['Languages', 'C#, TypeScript, JavaScript, PHP, HTML, CSS, SQL, T-SQL'],
-        ['Backend', '.NET, ASP.NET MVC, NestJS, Node.js, Express, Fastify, PHP, Laravel'],
+        ['Backend', 'C#/.NET (.NET Core to .NET 10), ASP.NET Core, ASP.NET MVC, NestJS, Node.js, Express, Fastify, PHP, Laravel'],
         ['Frontend', 'Vue.js, Next.js, React, Angular, AngularJS, Tailwind CSS, Vuetify'],
-        ['APIs & Integrations', 'REST, SOAP, Web Services, gRPC, Swagger, RabbitMQ, BullMQ, n8n'],
-        ['Databases', 'Oracle, PostgreSQL (pgvector), SQL Server, MySQL, MongoDB, Redis'],
+        ['APIs & Integrations', 'REST, GraphQL, SOAP, Web Services, gRPC, OAuth2, JWT, Webhooks, Swagger, RabbitMQ, BullMQ, n8n'],
+        ['E-commerce & ERP', 'Shopify, Bling (API v3), Mercado Livre, Mercado Pago, Shopee, TikTok Shop, NF-e/NFC-e/CT-e, SPED'],
+        ['Databases', 'Oracle, PostgreSQL (RLS, pgvector), SQL Server, MySQL, MongoDB, Redis'],
         ['ORMs', 'Entity Framework, Dapper, TypeORM, Prisma, Kysely'],
         ['Infrastructure', 'Linux/Ubuntu, Docker, Nginx, Caddy, IIS, KVM, AWS (EC2, S3), Azure, OCI, Git, PM2'],
-        ['Architecture', 'Clean Architecture, DDD, MVC/MVVM, TDD, Microservices'],
-        ['AI & Automation', 'AI Agents, LLMs, Generative AI, RAG, MCP, OpenAI API, Claude API, Claude Code, Cursor, workflow automation, code analysis & documentation'],
-        ['Testing', 'TDD, Vitest, Testcontainers, integration and automated tests']
+        ['Architecture & Testing', 'Clean Architecture, DDD, MVC/MVVM, Microservices, TDD, xUnit, Vitest, Testcontainers, ArchUnitNET'],
+        ['AI & Automation', 'AI Agents, LLMs, Generative AI, RAG, MCP, OpenAI API, Claude API, Claude Code, Cursor, workflow automation']
       ],
       jobs: [
         { role: 'Full Stack Developer', when: 'Oct/2026 – Present', org: 'Ela Decora', bullets: [
-          'Building internal AI and automation tools for the engineering team.',
-          '<b>Pull Request review bot</b>: checks code, tests, and architecture rules and reports the result as a required GitHub status check (TypeScript, Fastify, BullMQ, PostgreSQL/pgvector, Claude).',
-          '<b>Workflow orchestration</b> with n8n: GitHub webhooks, automated review, and result publishing (PostgreSQL, Redis, Caddy, Docker Compose).',
-          '<b>Shared-memory MCP server</b> for the team’s AI agents, with semantic search over local embeddings (TypeScript, Fastify, pgvector).',
-          '<b>Claude Code plugin</b> that standardizes how projects are created and developed with AI agents, with human-approved stages.',
-          'TDD with Vitest and Testcontainers, plus safeguards that stop agents from tampering with CI control files.'
+          '<b>Management P&amp;L platform for e-commerce</b>: multi-tenant, with pricing and tax calculation. Backend in <b>C#/.NET 10</b> (ASP.NET Core, EF Core, PostgreSQL with RLS) and frontend in Next.js and React.',
+          '<b>E-commerce, ERP, and marketplace integrations</b>: connectors for <b>Shopify</b> (GraphQL Admin API), <b>Bling</b> (API v3: invoices, payables, and products), Mercado Livre, Mercado Pago, Shopee, and TikTok Shop, with OAuth2, token refresh, rate limits, and retries.',
+          'Migrated data collection and processing from Python/Supabase to .NET, with a parity mode that compares both systems before each cutover; PostgreSQL-backed job queue with a background worker and VM deployment with Docker Compose.',
+          '<b>Tax</b>: parsing of Brazilian electronic invoice XML (NF-e, NFC-e, CT-e), SPED file generation, and ICMS reconciliation.',
+          'AI tools for the engineering team: <b>pull request review bot</b> (TypeScript, Fastify, BullMQ, pgvector, Claude), <b>n8n</b> orchestration, a shared-memory <b>MCP server</b> for AI agents, and a <b>Claude Code plugin</b>.'
         ] },
         { role: 'Systems Analyst (Mid-level)', when: 'Nov/2025 – Oct/2026', org: 'Servimed Comercial LTDA — Bauru, SP', bullets: [
           'Development and maintenance of B2B enterprise systems for pharmaceutical and hospital distribution.',
