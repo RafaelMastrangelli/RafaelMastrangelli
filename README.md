@@ -2,7 +2,7 @@
 
 # Bem vindo!! 👋
 
-### Full Stack · Integrações · IA & Automação
+### Full Stack · Backend .NET · Integrações & E-commerce · IA & Automação
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/rafael-mastrangelli-534472259)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/RafaelMastrangelli)
@@ -21,13 +21,13 @@ Software Engineer com **5 anos de experiência** no **Full Stack**, construindo 
 
 Atuo na **modernização de sistemas legados**, desenvolvimento de **APIs**, arquitetura de software e automação de processos — com foco em entregar valor de negócio com código limpo, testável e bem documentado.
 
-Atualmente como **Analista de Sistemas Pleno** na **Servimed**, liderando MVPs, integrações e melhorias de arquitetura em plataformas B2B do setor farmacêutico e hospitalar.
+Atualmente sou **Desenvolvedor Full Stack** na **Ela Decora**, onde desenvolvo em **C#/.NET** o **Órbita** (UpMais), plataforma de DRE gerencial e precificação para e-commerces integrada a **Shopify**, **Bling** e marketplaces, além de ferramentas de IA para o time de engenharia. Antes, atuei em plataformas B2B do setor farmacêutico e hospitalar na **Servimed**.
 
 ```typescript
 const rafael = {
   role: "Full Stack Software Developer",
   location: "Bauru, SP, Brazil",
-  focus: ["Backend", "Integrações", "Arquitetura", "IA & Automação"],
+  focus: ["Backend .NET", "Integrações", "E-commerce", "Arquitetura", "IA & Automação"],
   languages: ["Português (nativo)", "Inglês (intermediário)"],
   currentlyLearning: ["LLM Agents", "Workflow Automation", "Cloud & DevOps"],
   openToWork: true
@@ -41,9 +41,11 @@ const rafael = {
 ### Backend
 ![C#](https://img.shields.io/badge/C%23-512BD4?style=flat-square&logo=csharp&logoColor=white)
 ![.NET](https://img.shields.io/badge/.NET-512BD4?style=flat-square&logo=dotnet&logoColor=white)
+![ASP.NET Core](https://img.shields.io/badge/ASP.NET_Core-512BD4?style=flat-square&logo=dotnet&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
 ![NestJS](https://img.shields.io/badge/NestJS-E0234E?style=flat-square&logo=nestjs&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white)
+![Fastify](https://img.shields.io/badge/Fastify-000000?style=flat-square&logo=fastify&logoColor=white)
 ![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white)
 ![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=flat-square&logo=laravel&logoColor=white)
 
@@ -65,9 +67,19 @@ const rafael = {
 ![Azure](https://img.shields.io/badge/Azure-0078D4?style=flat-square&logo=microsoftazure&logoColor=white)
 ![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonaws&logoColor=white)
 
+### E-commerce & ERP
+![Shopify](https://img.shields.io/badge/Shopify-7AB55C?style=flat-square&logo=shopify&logoColor=white)
+![Bling](https://img.shields.io/badge/Bling_ERP-2E7D32?style=flat-square)
+![Mercado Livre](https://img.shields.io/badge/Mercado_Livre-FFE600?style=flat-square&logoColor=black)
+![Mercado Pago](https://img.shields.io/badge/Mercado_Pago-00B1EA?style=flat-square&logo=mercadopago&logoColor=white)
+![Shopee](https://img.shields.io/badge/Shopee-EE4D2D?style=flat-square&logo=shopee&logoColor=white)
+![TikTok Shop](https://img.shields.io/badge/TikTok_Shop-000000?style=flat-square&logo=tiktok&logoColor=white)
+
 ### IA & Automação
 ![OpenAI](https://img.shields.io/badge/OpenAI-412991?style=flat-square&logo=openai&logoColor=white)
 ![n8n](https://img.shields.io/badge/n8n-FF6D5A?style=flat-square&logo=n8n&logoColor=white)
+![Claude](https://img.shields.io/badge/Claude-D97757?style=flat-square&logo=claude&logoColor=white)
+![MCP](https://img.shields.io/badge/MCP-000000?style=flat-square)
 
 ---
 
@@ -154,15 +166,16 @@ const rafael = {
 
 | Período | Empresa | Cargo |
 |---------|---------|-------|
-| **Nov 2025 – Atual** | Servimed Comercial | Analista de Sistemas Pleno |
+| **Out 2026 – Atual** | Ela Decora | Desenvolvedor Full Stack |
+| **Nov 2025 – Out 2026** | Servimed Comercial | Analista de Sistemas Pleno |
 | **Abr 2023 – Jun 2025** | Moovefy | Desenvolvedor Full Stack |
 | **Dez 2021 – Jun 2023** | Moovefy | Estagiário em Desenvolvimento Web |
 
 **Destaques recentes:**
-- Desenvolvimento de APIs e integrações entre sistemas
-- Modernização de aplicações legadas
-- MVPs com Node.js e soluções com IA
-- Melhorias de arquitetura e qualidade de código
+- **Órbita (UpMais)**: plataforma multi-tenant de DRE gerencial, precificação e fiscal em **C#/.NET 10** (ASP.NET Core, EF Core, PostgreSQL com RLS) — Ela Decora
+- Conectores para **Shopify**, **Bling**, Mercado Livre, Mercado Pago, Shopee e TikTok Shop, com OAuth2, renovação de token e retry — Ela Decora
+- **ElaRevisa** (revisão de PRs com IA), **ElaBrain** (orquestração n8n + servidor MCP) e **Ela Harness** (plugin do Claude Code) — Ela Decora
+- API de Integração SH (NestJS + Oracle) e integrações hospitalares Bionexo, Apoio e GTPlan — Servimed
 
 ---
 
@@ -170,7 +183,7 @@ const rafael = {
 
 ```
 Clean Architecture · DDD · MVC/MVVM · Microsserviços
-TDD · Testes de Integração · Swagger/OpenAPI
+TDD · xUnit · Testcontainers · Testes de Integração · Swagger/OpenAPI
 Provider Pattern · Repository Pattern · Factory Pattern
 ```
 
